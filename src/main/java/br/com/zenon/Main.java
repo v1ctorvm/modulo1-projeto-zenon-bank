@@ -50,9 +50,12 @@ public class Main {
         // 3
         TransactionIngestor ingestor = new TransactionIngestor();
 
-        List<Transaction> transactions = ingestor.read("data/PS_20174392719_1491204439457_log.csv");
+//        List<Transaction> transactions = ingestor.read("data/PS_20174392719_1491204439457_log.csv");
+        List<Transaction> transactions = ingestor.read("data/paysim_with_bad_data.csv");
+        IO.println(transactions.size());
+        transactions.stream().limit(10).forEach(System.out::println);
 
-       transactions.stream().limit(10).forEach(System.out::println);
+
 
 
     }
