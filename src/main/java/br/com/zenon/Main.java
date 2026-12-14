@@ -1,8 +1,12 @@
 package br.com.zenon;
 
+import com.sun.jdi.event.StepEvent;
+
 import java.math.BigDecimal;
+import java.sql.Time;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 public class Main {
 
@@ -78,6 +82,29 @@ public class Main {
         IO.println("5. Fraudes por Tipo:");
         fraudsByType.forEach((type,count) -> IO.println(" - %s: %d".formatted(type,count)));
 
+        System.out.println("-------------------");
+
+        TransactionRepository transactionRepository;
+
+        transactionRepository = new TransactionListRepository(transactions);
+        String name = "C12345";
+        transactionRepository.findByOriginName(name)
+                .ifPresentOrElse(System.out::println, () -> IO.println("Transacao nao encontrada para o cliente de origigem " + name));
+
+
+        String existingOriginName = "C1868032458";
+        long startTimeList = System.nanoTime();
+        transactionRepository.findByOriginName(existingOriginName)
+                .ifPresentOrElse(System.out::println, () -> IO.println("Transacao nao encontrada para o cliente de origigem " + name));
+        long endTimeList = System.nanoTime();
+        IO.println("Tempo de busca - List(ms): " + (endTimeList = startTimeList) / 1_000_000.0);
+
+        transactionRepository = new TransactionMapRepository(transactions);
+        startTimeList = System.nanoTime();
+        transactionRepository.findByOriginName(existingOriginName)
+                .ifPresentOrElse(System.out::println, () -> IO.println("Transacao nao encontrada para o cliente de origigem " + name));
+        endTimeList = System.nanoTime();
+        IO.println("Tempo de busca - Map(ms): " + (endTimeList - startTimeList) / 1_000_000.0);
 
 
 
