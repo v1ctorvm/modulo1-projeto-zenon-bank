@@ -9,6 +9,8 @@ import java.util.Optional;
 
 public class TransactionIngestor {
 
+    private static final int LINES_LIMIT = 50000;
+
 
     public List<Transaction> read(String arquivo) {
         Path path = Path.of(arquivo);
@@ -18,7 +20,7 @@ public class TransactionIngestor {
 
             return lines.stream()
                     .skip(1)
-                    .limit(1000)
+                    .limit(LINES_LIMIT)
                     .map(this::parseTransaction)
                     .filter(Optional::isPresent)
                     .map(Optional::get)
