@@ -9,7 +9,7 @@ import java.util.Optional;
 
 public class TransactionIngestor {
 
-    private static final int LINES_LIMIT = 100_000;
+    private static final int LINES_LIMIT = 10_000;
 
 
     public List<Transaction> read(String arquivo) {
