@@ -10,7 +10,7 @@ public class IngestionMain {
 
         long startTimeSQL = System.nanoTime();
 
-        ingestor.readAsBatch("data/PS_  20174392719_1491204439457_log.csv", repository::saveAll);
+        ingestor.readAsBatch("data/PS_20174392719_1491204439457_log.csv", repository::saveAll);
 
 
         IO.println("Iniciando adição das transações no BD...");
